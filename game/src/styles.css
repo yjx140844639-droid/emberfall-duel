@@ -1,0 +1,180 @@
+/* Emberfall Duel table styling: big readable cards, elemental colours. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(1200px 700px at 50% 30%, #2b1a3e 0%, #160d26 55%, #0a0616 100%);
+  color: #f5ead2; min-height: 100vh; overflow-x: hidden;
+}
+.screen { max-width: 1280px; margin: 0 auto; padding: 14px 22px; }
+
+/* ---------- title ---------- */
+.title-screen { text-align: center; padding-top: 34px; }
+.title-suits { font-size: 34px; letter-spacing: 26px; }
+.game-title {
+  font-size: 92px; line-height: 0.95; letter-spacing: 6px; margin: 8px 0 6px;
+  background: linear-gradient(180deg, #ffe9a8, #ff9a3c 55%, #ff5a36);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 6px 40px rgba(255, 90, 54, 0.25);
+}
+.tagline { font-size: 21px; font-style: italic; color: #d9c9a3; }
+.title-cards { display: flex; gap: 26px; justify-content: center; margin: 30px 0 26px; }
+.tilt-left { transform: rotate(-6deg) translateY(10px); }
+.tilt-right { transform: rotate(6deg) translateY(10px); }
+.big-button {
+  font-family: inherit; font-size: 26px; font-weight: bold; letter-spacing: 2px;
+  padding: 16px 52px; border: 3px solid #ffc93c; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, #ff7a36, #c73e14); color: #fff7e0;
+  box-shadow: 0 8px 30px rgba(255, 90, 54, 0.45);
+}
+.big-button:hover { transform: translateY(-2px) scale(1.02); }
+.howto { margin-top: 22px; font-size: 16px; line-height: 1.65; color: #bfae8c; }
+
+/* ---------- cards ---------- */
+.card {
+  --suit: #888; --suit-dark: #333;
+  width: 158px; min-height: 216px; border-radius: 14px; padding: 8px 10px;
+  background: linear-gradient(165deg, #fff8e7 0%, #f3e3bc 70%, #e8d09a 100%);
+  color: #2a1c08; border: 4px solid var(--suit);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(255,255,255,0.5);
+  display: flex; flex-direction: column; position: relative; user-select: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-top { display: flex; align-items: center; gap: 6px; }
+.cost {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #ffe9a8, #e8a812); color: #4a2c00;
+  font-size: 21px; font-weight: bold; border: 2px solid #8a5f00;
+}
+.suit-badge {
+  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  color: #fff; font-size: 16px; text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
+.suit-name { font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--suit-dark); }
+.card-art {
+  margin: 6px 0; height: 74px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 52px; color: #fff; text-shadow: 0 3px 8px rgba(0,0,0,0.55);
+  background: radial-gradient(circle at 50% 35%, var(--suit) 0%, var(--suit-dark) 85%);
+}
+.card-name { font-size: 17px; font-weight: bold; text-align: center; line-height: 1.1; }
+.card-text { font-size: 12.5px; font-style: italic; text-align: center; color: #5a4420; flex: 1; margin-top: 3px; }
+.card-stats { display: flex; justify-content: space-between; margin-top: 6px; }
+.card-stats .atk, .card-stats .hp {
+  font-size: 21px; font-weight: bold; padding: 2px 10px; border-radius: 10px; color: #fff;
+}
+.card-stats .atk { background: #c73e14; }
+.card-stats .hp { background: #1d7a3a; }
+.spell-label { justify-content: center; font-weight: bold; color: var(--suit-dark); letter-spacing: 2px; }
+.card-badge {
+  position: absolute; top: -11px; right: -8px; background: #ffc93c; color: #4a2c00;
+  font-size: 12px; font-weight: bold; padding: 3px 9px; border-radius: 999px; border: 2px solid #8a5f00;
+}
+.card.in-hand { cursor: pointer; }
+.card.in-hand.affordable { box-shadow: 0 0 0 3px #ffc93c, 0 10px 24px rgba(255, 201, 60, 0.4); }
+.card.in-hand.affordable:hover { transform: translateY(-16px) scale(1.06); z-index: 3; }
+.card.dim { filter: grayscale(0.55) brightness(0.75); }
+.card.selected { transform: translateY(-14px) scale(1.07); box-shadow: 0 0 0 4px #fff, 0 14px 30px rgba(0,0,0,0.6); z-index: 4; }
+.card.on-board { width: 150px; min-height: 204px; animation: summon 0.35s ease; }
+.card.on-board.ready { box-shadow: 0 0 0 3px #7dff8a, 0 8px 22px rgba(80, 255, 120, 0.35); cursor: pointer; }
+.card.guard { border-style: double; border-width: 7px; }
+@keyframes summon { from { transform: translateY(-26px) scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.card-back {
+  width: 64px; height: 92px; border-radius: 10px; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, #3a2158 0 10px, #2b1845 10px 20px);
+  border: 3px solid #ffc93c; color: #ffc93c; font-size: 15px; letter-spacing: 2px;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.5);
+}
+
+/* ---------- table ---------- */
+.top-row, .bottom-row { display: flex; align-items: center; gap: 22px; }
+.enemy-hand { display: flex; gap: 8px; margin-left: auto; }
+.hero {
+  display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 10px;
+  background: rgba(255, 248, 231, 0.08); border: 2px solid rgba(255, 201, 60, 0.45);
+  border-radius: 16px; min-width: 430px;
+}
+.hero.targetable { border-color: #ff5a36; box-shadow: 0 0 18px rgba(255, 90, 54, 0.7); cursor: crosshair; }
+.hero-face { font-size: 52px; line-height: 1; }
+.hero.enemy .hero-face { color: #ff5a36; }
+.hero.player .hero-face { color: #2ea8ff; }
+.hero-name { font-size: 24px; font-weight: bold; }
+.hero-title { font-size: 15px; font-style: italic; color: #d9c9a3; font-weight: normal; }
+.life-bar { width: 230px; height: 14px; background: #3a2a18; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.life-fill { height: 100%; background: linear-gradient(90deg, #43d17c, #a8e063); transition: width 0.4s ease; }
+.hero.enemy .life-fill { background: linear-gradient(90deg, #ff5a36, #ffc93c); }
+.life-total { font-size: 36px; font-weight: bold; color: #ff8a7a; }
+.hero.player .life-total { color: #7dff8a; }
+.deck-count { font-size: 19px; color: #d9c9a3; }
+.board {
+  display: flex; gap: 18px; justify-content: center; align-items: center;
+  min-height: 228px; padding: 12px; margin: 8px 0; border-radius: 20px;
+  background: radial-gradient(700px 200px at 50% 50%, rgba(255, 201, 60, 0.10), rgba(0,0,0,0.25));
+  border: 1px dashed rgba(255, 233, 168, 0.25);
+}
+.empty-board { font-style: italic; color: #8d7c5c; font-size: 18px; }
+.banner {
+  text-align: center; font-size: 25px; font-weight: bold; letter-spacing: 1px;
+  color: #ffe9a8; text-shadow: 0 2px 12px rgba(255, 154, 60, 0.6); min-height: 34px;
+}
+.energy { font-size: 24px; font-weight: bold; color: #ffc93c; }
+.energy .pips { letter-spacing: 3px; font-size: 19px; }
+.end-turn {
+  margin-left: auto; font-family: inherit; font-size: 21px; font-weight: bold;
+  padding: 13px 34px; border-radius: 12px; border: 3px solid #ffc93c; cursor: pointer;
+  background: linear-gradient(180deg, #2ea8ff, #0b5d99); color: #fff;
+  box-shadow: 0 6px 20px rgba(46, 168, 255, 0.4);
+}
+.end-turn:disabled { filter: grayscale(0.8); cursor: wait; }
+.hand { display: flex; gap: 16px; justify-content: center; margin-top: 16px; min-height: 232px; }
+.log {
+  position: fixed; left: 18px; bottom: 14px; width: 300px; font-size: 13.5px;
+  color: #cbbd97; background: rgba(10, 6, 22, 0.72); border-radius: 12px; padding: 10px 14px;
+  line-height: 1.5; pointer-events: none;
+}
+.hint { text-align: center; margin-top: 12px; font-size: 15.5px; font-style: italic; color: #bfae8c; }
+
+/* ---------- end screens ---------- */
+.end-screen { text-align: center; padding-top: 60px; }
+.end-glyph { font-size: 110px; line-height: 1; }
+.end-screen.won .end-glyph { color: #ffc93c; text-shadow: 0 0 60px rgba(255, 201, 60, 0.8); }
+.end-screen.lost .end-glyph { color: #8d7c5c; }
+.end-title { font-size: 96px; letter-spacing: 8px; margin: 10px 0; }
+.end-screen.won .end-title {
+  background: linear-gradient(180deg, #fff3b0, #ffc93c 60%, #ff7a36);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.end-screen.lost .end-title { color: #a33b2a; }
+.end-board { display: flex; justify-content: center; margin: 26px 0 30px; }
+.end-board .board { border: none; background: none; min-height: 0; }
+
+/* Compact table so the whole duel fits a 1280x800 desktop window. */
+.table-screen { padding-top: 8px; }
+.table-screen .hero { padding: 4px 16px 4px 8px; }
+.table-screen .hero-face { font-size: 40px; }
+.table-screen .hero-name { font-size: 21px; }
+.table-screen .life-total { font-size: 31px; }
+.table-screen .card-back { width: 52px; height: 74px; }
+.table-screen .board { min-height: 196px; padding: 8px; margin: 5px 0; }
+.table-screen .card.on-board { width: 140px; min-height: 182px; }
+.table-screen .card.on-board .card-art { height: 50px; font-size: 38px; }
+.table-screen .banner { font-size: 23px; min-height: 30px; }
+.table-screen .hand { margin-top: 10px; min-height: 198px; }
+.table-screen .card.in-hand { width: 144px; min-height: 196px; }
+.table-screen .card.in-hand .card-art { height: 54px; font-size: 40px; }
+.table-screen .log { display: none; }
+.table-screen .hint { margin-top: 6px; }
+.table-screen .board { min-height: 170px; }
+.table-screen .card.on-board { width: 132px; min-height: 156px; padding: 6px 8px; }
+.table-screen .card.on-board .card-art { height: 36px; font-size: 28px; margin: 3px 0; }
+.table-screen .card.on-board .card-name { font-size: 15px; }
+.table-screen .card.on-board .card-text { font-size: 11px; }
+.table-screen .card.on-board .cost { width: 28px; height: 28px; font-size: 17px; }
+.table-screen .card.on-board .card-stats .atk, .table-screen .card.on-board .card-stats .hp { font-size: 18px; padding: 1px 8px; }
+.table-screen .hand { min-height: 176px; margin-top: 8px; }
+.table-screen .card.in-hand { width: 136px; min-height: 172px; padding: 6px 8px; }
+.table-screen .card.in-hand .card-art { height: 40px; font-size: 30px; margin: 3px 0; }
+.table-screen .card.in-hand .card-name { font-size: 15px; }
+.table-screen .card.in-hand .card-text { font-size: 11px; }
+.table-screen .card.in-hand .cost { width: 28px; height: 28px; font-size: 17px; }
+.table-screen .card.in-hand .card-stats .atk, .table-screen .card.in-hand .card-stats .hp { font-size: 18px; padding: 1px 8px; }
+.table-screen .hero-face { font-size: 34px; }
+.table-screen .card-back { width: 46px; height: 64px; }
